@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-210127-3911-a155200-binaryvaluation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the ordinary coefficients $a(n)$ by the formal series in $\\mathbb{Q}[[x]]$\n$$\nA(x)=\\exp\\!\\left(\\sum_{k\\ge 1}\\frac{2^{k^2}}{k}x^k\\right)\n     =\\sum_{n\\ge 0}a(n)x^n.\n$$\nLet $s_2(n)$ be the number of ones in the binary expansion of $n$, with $s_2(0)=0$. Hanna conjectured that the exponent of the highest power of $2$ dividing $a(n)$ is $s_2(n)$ for every nonnegative integer $n$.\n$$\nv_2(a(n))=s_2(n)\\qquad(n\\ge 0).\n$$\nEquivalently, for every nonnegative integer $n$ there is an odd integer $z$ such that\n$$\na(n)=2^{s_2(n)}z.\n$$",
+          "title": "Hanna’s exact 2-adic valuation conjecture for OEIS A155200",
+          "value": "The conjecture determines the exact power of $2$ in every coefficient of the quadratic-weight formal exponential from the binary digits of its index."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb{Q}[[x]]$ 中定义下列形式幂级数的普通系数 $a(n)$。\n$$\nA(x)=\\exp\\!\\left(\\sum_{k\\ge 1}\\frac{2^{k^2}}{k}x^k\\right)\n     =\\sum_{n\\ge 0}a(n)x^n.\n$$\n记 $s_2(n)$ 为 $n$ 的二进制展开中数字 $1$ 的个数，并约定 $s_2(0)=0$。Hanna 猜想，对每个非负整数 $n$，$a(n)$ 的 $2$ 进赋值都等于 $s_2(n)$。\n$$\nv_2(a(n))=s_2(n)\\qquad(n\\ge 0).\n$$\n等价地，对每个非负整数 $n$，都存在奇整数 $z$ 使得\n$$\na(n)=2^{s_2(n)}z.\n$$",
+          "title": "Hanna 关于 OEIS A155200 的精确 2 进赋值猜想",
+          "value": "这条猜想用下标的二进制数位精确刻画平方指数加权形式指数级数的每个系数所含的 $2$ 的幂。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A155200, internal revision #43, third %C, beginning “Conjecture: highest exponent of 2 dividing a(n)” (fixed text line 13, signed Paul D. Hanna, Sep 01 2009). The series and index are in %N and %O.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the exact valuation. Vladeta Jovovic supplied a coefficient recurrence in the entry, and Peter Bala gave the general integrality argument. Fried’s Theorem 43 also addresses integrality. Lien-Hung Su independently proved the exact valuation as a case of Theorem 3.1. TrureTuring formally proves the complete conjecture in D5.S3.Arith.LocalDold.HannaA155200BinaryValuation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "6aad8a3debc9f6b4fe0c8028d420f5adbcfdfaf2",
+        "sha256": "d3847d6aafb977958a7774c62cc8f9d3f56d01405956a095f1e5c9a84dcf40f7"
+      },
+      "state": "preparing",
+      "target_digest": "6e29f1ba1dc3d7eb8e89cf99de02b731d58091be0ce9bacbeb9b5873af8dc94f"
+    }
+  }
 }
