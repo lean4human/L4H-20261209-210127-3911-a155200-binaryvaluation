@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A(x)=\\exp\\!\\left(\\sum_{k\\ge 1}\\frac{2^{k^2}}{k}x^k\\right)\n     =\\sum_{n\\ge 0}a(n)x^n.",
+      "id": "formal-exponential",
+      "lean_fragment": "(PowerSeries.exp ℚ).subst\n      (PowerSeries.mk fun k => if k = 0 then 0 else (2 : ℚ) ^ (k ^ 2) / (k : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(n)=[x^n]A(x)$",
+      "id": "ordinary-coefficient",
+      "lean_fragment": "PowerSeries.coeff n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s_2(n)$ be the number of ones in the binary expansion of $n$, with $s_2(0)=0$.",
+      "id": "binary-digit-sum",
+      "lean_fragment": "(Nat.digits 2 n).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every nonnegative integer $n$ there is an odd integer $z$ such that",
+      "id": "index-and-odd-witness",
+      "lean_fragment": "∀ n : ℕ, ∃ z : ℤ, Odd z ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=2^{s_2(n)}z.\n$$",
+      "id": "exact-factorization",
+      "lean_fragment": "        (2 : ℚ) ^ (Nat.digits 2 n).sum * (z : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponent series has zero constant coefficient, so its formal exponential is defined. The coefficients are ordinary coefficients, with $a(n)=[x^n]A(x)$ and $a(0)=1$.",
+      "id": "constant-coefficient",
+      "lean_fragment": "if k = 0 then 0 else",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6aad8a3debc9f6b4fe0c8028d420f5adbcfdfaf2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the full conjecture as the existence at each natural index of an odd integer quotient by the binary digit-sum power of two, including the coefficient at zero.",
+      "credit": "Paul D. Hanna proposed the exact valuation in 2009. Peter Bala gave the general integrality argument. The dossier credits Lien-Hung Su for a later independent written solution and records the fixed TrureTuring formal proof.",
+      "motivation": "Hanna asks how many factors of two divide each ordinary coefficient of the formal exponential with weights 2 raised to k squared divided by k.",
+      "statement": "Define the ordinary coefficients $a(n)$ by the formal series in $\\mathbb{Q}[[x]]$\n$$\nA(x)=\\exp\\!\\left(\\sum_{k\\ge 1}\\frac{2^{k^2}}{k}x^k\\right)\n     =\\sum_{n\\ge 0}a(n)x^n.\n$$\nLet $s_2(n)$ be the number of ones in the binary expansion of $n$, with $s_2(0)=0$. Hanna conjectured that the exponent of the highest power of $2$ dividing $a(n)$ is $s_2(n)$ for every nonnegative integer $n$.\n$$\nv_2(a(n))=s_2(n)\\qquad(n\\ge 0).\n$$\nEquivalently, for every nonnegative integer $n$ there is an odd integer $z$ such that\n$$\na(n)=2^{s_2(n)}z.\n$$",
+      "title": "Hanna’s exact 2-adic valuation conjecture for OEIS A155200"
+    },
+    "zh": {
+      "contribution": "Lean 用奇整数商刻画精确赋值，逐个量化所有自然数下标，并保留零下标的初值。",
+      "credit": "Paul D. Hanna 于 2009 年提出精确赋值猜想，Peter Bala 给出一般整数性论证。档案将后续独立书面解答归于 Lien-Hung Su，并登记了固定的 TrureTuring 形式证明。",
+      "motivation": "Hanna 问平方指数权重生成的形式指数级数中，每个普通系数究竟含有多少个因子 2。",
+      "statement": "在 $\\mathbb{Q}[[x]]$ 中定义下列形式幂级数的普通系数 $a(n)$。\n$$\nA(x)=\\exp\\!\\left(\\sum_{k\\ge 1}\\frac{2^{k^2}}{k}x^k\\right)\n     =\\sum_{n\\ge 0}a(n)x^n.\n$$\n记 $s_2(n)$ 为 $n$ 的二进制展开中数字 $1$ 的个数，并约定 $s_2(0)=0$。Hanna 猜想，对每个非负整数 $n$，$a(n)$ 的 $2$ 进赋值都等于 $s_2(n)$。\n$$\nv_2(a(n))=s_2(n)\\qquad(n\\ge 0).\n$$\n等价地，对每个非负整数 $n$，都存在奇整数 $z$ 使得\n$$\na(n)=2^{s_2(n)}z.\n$$",
+      "title": "Hanna 关于 OEIS A155200 的精确 2 进赋值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210127-3911-a155200-binaryvaluation",
+  "review_scope": {
+    "boundary_cases": "The input constructor assigns zero at degree zero, so the exponential gives a(0)=1. The binary digit sum at zero is zero and the odd witness is one.",
+    "correspondence": {
+      "conclusion": "For each natural n the target gives an odd integer z with a(n) equal to two raised to the binary digit sum times z, which gives the exact power of two dividing the source coefficient.",
+      "correspondence": "The series, ordinary coefficient, digit sum, universal index, odd-integer witness and exact factorization have direct anchors in the frozen manuscript and Lean target.",
+      "definitions": "PowerSeries.mk and the substituted rational formal exponential define A. PowerSeries.coeff gives a(n). The sum of Nat.digits 2 n gives the binary ones count A000120(n).",
+      "hypotheses": "The exponent has zero constant coefficient by construction and the index is natural. The odd-integer quotient conclusion forces each coefficient to be integral and nonzero.",
+      "reviewer": "site-review-61hfOeO63fUjUShnUdKJqyiG0POK_tzQOX_2Dqqr4_M",
+      "scope": "The target is the base-two exact valuation of the third comment. The first comment asks the separate all-integer-base integrality question addressed by Bala in the second comment.",
+      "source_statement": "OEIS A155200 revision 43, third COMMENTS line, signed Paul D. Hanna on September 1, 2009, asks for the exact exponent of two for every nonnegative index. The %N line specifies the series and %O gives offset zero."
+    },
+    "dependencies": "The target uses Mathlib parity, digits, formal exponential and substitution. The separate solution imports Target and the fixed TrureTuring module and applies its result theorem.",
+    "domains": "The series is formal over ℚ. The indices and binary digit sum are natural. The quotient is an odd integer and its cast appears in the rational equality.",
+    "nonvacuity": "The explicitly defined rational formal series has an ordinary coefficient at every natural index. The constant term gives a concrete case of the required factorization.",
+    "preparer": "site-publication-6aad8a3debc9f6b4fe0c8028d420f5adbcfdfaf2",
+    "reviewer": "site-review-61hfOeO63fUjUShnUdKJqyiG0POK_tzQOX_2Dqqr4_M",
+    "source_sha256": "d3847d6aafb977958a7774c62cc8f9d3f56d01405956a095f1e5c9a84dcf40f7",
+    "target_digest": "6e29f1ba1dc3d7eb8e89cf99de02b731d58091be0ce9bacbeb9b5873af8dc94f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A155200, internal revision #43, third %C, beginning “Conjecture: highest exponent of 2 dividing a(n)” (fixed text line 13, signed Paul D. Hanna, Sep 01 2009). The series and index are in %N and %O.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the exact valuation. Vladeta Jovovic supplied a coefficient recurrence in the entry, and Peter Bala gave the general integrality argument. Fried’s Theorem 43 also addresses integrality. Lien-Hung Su independently proved the exact valuation as a case of Theorem 3.1. TrureTuring formally proves the complete conjecture in D5.S3.Arith.LocalDold.HannaA155200BinaryValuation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "6aad8a3debc9f6b4fe0c8028d420f5adbcfdfaf2",
+    "sha256": "d3847d6aafb977958a7774c62cc8f9d3f56d01405956a095f1e5c9a84dcf40f7"
+  },
+  "source_digest": "d3847d6aafb977958a7774c62cc8f9d3f56d01405956a095f1e5c9a84dcf40f7",
+  "sources": {
+    "README.md": {
+      "sha256": "d3847d6aafb977958a7774c62cc8f9d3f56d01405956a095f1e5c9a84dcf40f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Ring.Parity\nimport Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.RingTheory.PowerSeries.Exp\nimport Mathlib.RingTheory.PowerSeries.Substitution\n\n/-- Hanna's exact binary valuation conjecture for OEIS A155200, including index zero. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ z : ℤ, Odd z ∧\n    PowerSeries.coeff n ((PowerSeries.exp ℚ).subst\n      (PowerSeries.mk fun k => if k = 0 then 0 else (2 : ℚ) ^ (k ^ 2) / (k : ℚ))) =\n        (2 : ℚ) ^ (Nat.digits 2 n).sum * (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "6e29f1ba1dc3d7eb8e89cf99de02b731d58091be0ce9bacbeb9b5873af8dc94f"
+  },
+  "target_id": "proposition"
+}
