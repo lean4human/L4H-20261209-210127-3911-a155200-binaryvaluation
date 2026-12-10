@@ -24,6 +24,30 @@
           "value": "这条猜想用下标的二进制数位精确刻画平方指数加权形式指数级数的每个系数所含的 $2$ 的幂。"
         }
       },
+      "review": {
+        "boundary_cases": "The input constructor assigns zero at degree zero, so the exponential gives a(0)=1. The binary digit sum at zero is zero and the odd witness is one.",
+        "correspondence": {
+          "conclusion": "For each natural n the target gives an odd integer z with a(n) equal to two raised to the binary digit sum times z, which gives the exact power of two dividing the source coefficient.",
+          "correspondence": "The series, ordinary coefficient, digit sum, universal index, odd-integer witness and exact factorization have direct anchors in the frozen manuscript and Lean target.",
+          "definitions": "PowerSeries.mk and the substituted rational formal exponential define A. PowerSeries.coeff gives a(n). The sum of Nat.digits 2 n gives the binary ones count A000120(n).",
+          "hypotheses": "The exponent has zero constant coefficient by construction and the index is natural. The odd-integer quotient conclusion forces each coefficient to be integral and nonzero.",
+          "reviewer": "site-review-61hfOeO63fUjUShnUdKJqyiG0POK_tzQOX_2Dqqr4_M",
+          "scope": "The target is the base-two exact valuation of the third comment. The first comment asks the separate all-integer-base integrality question addressed by Bala in the second comment.",
+          "source_statement": "OEIS A155200 revision 43, third COMMENTS line, signed Paul D. Hanna on September 1, 2009, asks for the exact exponent of two for every nonnegative index. The %N line specifies the series and %O gives offset zero."
+        },
+        "dependencies": "The target uses Mathlib parity, digits, formal exponential and substitution. The separate solution imports Target and the fixed TrureTuring module and applies its result theorem.",
+        "domains": "The series is formal over ℚ. The indices and binary digit sum are natural. The quotient is an odd integer and its cast appears in the rational equality.",
+        "evidence": {
+          "audit_sha256": "cda1efe0e486c4f9185b482008ba4e9d38a53db16a758d7e91546648d51a2b00",
+          "owner_pull_request": 1,
+          "proposal_sha256": "95861b6639e7c0f9c2a2795b2d1176b46b6b2c563c3bb660776bf96c2ca827fc"
+        },
+        "nonvacuity": "The explicitly defined rational formal series has an ordinary coefficient at every natural index. The constant term gives a concrete case of the required factorization.",
+        "preparer": "site-publication-6aad8a3debc9f6b4fe0c8028d420f5adbcfdfaf2",
+        "reviewer": "site-review-61hfOeO63fUjUShnUdKJqyiG0POK_tzQOX_2Dqqr4_M",
+        "source_sha256": "d3847d6aafb977958a7774c62cc8f9d3f56d01405956a095f1e5c9a84dcf40f7",
+        "target_digest": "6e29f1ba1dc3d7eb8e89cf99de02b731d58091be0ce9bacbeb9b5873af8dc94f"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "6aad8a3debc9f6b4fe0c8028d420f5adbcfdfaf2",
         "sha256": "d3847d6aafb977958a7774c62cc8f9d3f56d01405956a095f1e5c9a84dcf40f7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6e29f1ba1dc3d7eb8e89cf99de02b731d58091be0ce9bacbeb9b5873af8dc94f"
     }
   }

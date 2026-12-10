@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The constant branch assigns zero before division at k = 0. The resulting exponential has constant coefficient one.",
+      "clause": "formal-exponential",
+      "conclusion": "The target uses the literal square-exponent formal exponential when it takes the coefficient in the requested factorization.",
+      "definitions": "PowerSeries.mk assigns zero at degree zero and the rational coefficient 2 raised to k squared divided by k at each positive degree. Substitution into the rational formal exponential gives A.",
+      "dependencies": "The construction uses Mathlib power series, rational formal exponential and substitution.",
+      "hypotheses": "The input belongs to x times the rational power series ring by construction. Its zero constant term makes the formal composition well defined degree by degree.",
+      "nonvacuity": "The input and its formal exponential are fixed series. Their constant coefficients are respectively zero and one.",
+      "quantifiers": "The input sum runs over positive natural degrees k and the exponential has a coefficient at every natural degree n.",
+      "scope_and_credit": "OEIS %N in revision 43 specifies the base-two series. The distinct first comment considers integrality for arbitrary integer bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero coefficient is one as specified in OEIS %F and illustrated in %e.",
+      "clause": "ordinary-coefficient",
+      "conclusion": "The ordinary a(n) is the left side of the odd-quotient equality, with factorial-free extraction.",
+      "definitions": "PowerSeries.coeff n extracts the coefficient of x to the nth power in the rational formal series. The coefficient convention is ordinary.",
+      "dependencies": "Mathlib PowerSeries.coeff supplies the operation. The source recurrence is corroborating evidence for the coefficient convention.",
+      "hypotheses": "The input series is defined inside the target, so coefficient extraction requires no separately quantified series or recurrence.",
+      "nonvacuity": "Each coefficient of a fixed formal series is uniquely defined. The initial coefficients displayed by OEIS are one, two, ten and one hundred eighty-eight.",
+      "quantifiers": "Coefficient extraction uses the natural index n bound by the outer universal quantifier, including zero.",
+      "scope_and_credit": "OEIS %N defines A155200 and Vladeta Jovovic supplied the %F recurrence in line 27.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the digit sum is zero, as the frozen manuscript explicitly specifies.",
+      "clause": "binary-digit-sum",
+      "conclusion": "The resulting natural sum is the exponent applied to the rational base two in the factorization.",
+      "definitions": "Each base-two digit is zero or one, so the sum of Nat.digits 2 n counts ones, the source definition of A000120(n).",
+      "dependencies": "The target uses Mathlib Nat.digits and List.sum. The source identifies the digit-count sequence as OEIS A000120.",
+      "hypotheses": "The base is fixed to two and the index is a natural number, as in the source binary expansion.",
+      "nonvacuity": "The digit sum is defined throughout the index domain and gives zero at zero and one at one.",
+      "quantifiers": "The digit sum is taken at each natural index n of the outer quantifier.",
+      "scope_and_credit": "Hanna’s third %C uses the count of ones. Its identity with the valuation is the content of his conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outer binder includes n = 0, matching the n >= 0 of Hanna’s comment and the zero offset in %O.",
+      "clause": "index-and-odd-witness",
+      "conclusion": "Each n has one integer witness required to satisfy both oddness and the coefficient equality.",
+      "definitions": "The naturals represent the nonnegative indices. Odd requires that the integer quotient be odd.",
+      "dependencies": "The target uses natural and integer types, the existential binder, and Mathlib integer parity.",
+      "hypotheses": "The natural-number domain implements the only index restriction in the source. The target binds no further hypotheses.",
+      "nonvacuity": "At zero the coefficient equals one and the digit sum is zero, so z = 1 is an odd witness.",
+      "quantifiers": "The target quantifies over all natural n. The integer witness z is bound inside that quantifier and can depend on n.",
+      "scope_and_credit": "The domain and the odd quotient appear in Hanna’s dated third %C, distinct from the first comment’s all-base integrality question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the product with z = 1 is one and the exact valuation is zero.",
+      "clause": "exact-factorization",
+      "conclusion": "The coefficient is a power of two times an odd integer. It is divisible by that power and fails divisibility by the next power of two.",
+      "definitions": "The right side is a rational power of two times the rational cast of the integer witness. The left side is the ordinary rational coefficient.",
+      "dependencies": "Mathlib integer parity, the integer embedding into the rationals, and natural exponentiation express the exact quotient.",
+      "hypotheses": "Odd z is required of the witness. OEIS records coefficient integrality for this fixed series, and the displayed factorization also implies it.",
+      "nonvacuity": "An odd integer is nonzero, as is the power of two, so the equality gives a nonzero coefficient and finite exact valuation.",
+      "quantifiers": "The equality is inside the odd-integer existential and the outer universal natural index.",
+      "scope_and_credit": "The source conjecture was signed by Hanna in 2009. The pinned TrureTuring result proves the same positive assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-degree branch has nonzero denominator. The explicit zero branch gives the correct input constant.",
+      "clause": "constant-coefficient",
+      "conclusion": "The initial coefficient a(0) = 1 gives the required factorization at zero with exponent zero and odd witness one.",
+      "definitions": "The zero branch sets the input constant coefficient to zero. Substitution into the formal exponential then gives constant coefficient one.",
+      "dependencies": "The boundary uses the formal exponential’s constant term and the binary digit sum at zero. OEIS %F and %e corroborate the initial coefficient.",
+      "hypotheses": "The zero input constant is built into the series, and the initial coefficient is determined by the construction.",
+      "nonvacuity": "The constant term is determined by the same construction as every other coefficient. The zero case has the concrete witness one.",
+      "quantifiers": "The coefficient constructor covers k = 0 and all positive k. The assertion separately covers n = 0 and all positive n.",
+      "scope_and_credit": "Hanna’s conjecture includes index zero and the OEIS recurrence and example both record the initial coefficient as one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "95861b6639e7c0f9c2a2795b2d1176b46b6b2c563c3bb660776bf96c2ca827fc",
+  "repository": "lean4human/L4H-20261209-210127-3911-a155200-binaryvaluation",
+  "reviewer_operation": "site-review-61hfOeO63fUjUShnUdKJqyiG0POK_tzQOX_2Dqqr4_M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses cover the fixed formal generating series, ordinary coefficient convention, binary digit sum, universal index, dependent odd integer witness and exact factorization, including index zero. OEIS revision 43 specifies these in %N, the third %C and %O, with the initial coefficient corroborated by %F and %e. The first two %C lines concern the distinct all-integer-base integrality question and its answer.",
+  "source_digest": "d3847d6aafb977958a7774c62cc8f9d3f56d01405956a095f1e5c9a84dcf40f7",
+  "target_id": "proposition"
+}
